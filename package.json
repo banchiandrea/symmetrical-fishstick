@@ -1,0 +1,32 @@
+{
+  "name": "billcalc",
+  "version": "1.0.0",
+  "description": "Free electricity bill calculator and splitter for India - UPPCL and all electricity boards",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "deploy": "vercel --prod"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/billcalc.git"
+  },
+  "keywords": [
+    "electricity",
+    "bill",
+    "calculator",
+    "uppcl",
+    "india",
+    "bill-splitter",
+    "roommates",
+    "electricity-bill",
+    "power-bill",
+    "utility-calculator"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/billcalc/issues"
+  },
+  "homepage": "https://github.com/yourusername/billcalc#readme"
+}
