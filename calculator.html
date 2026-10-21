@@ -157,6 +157,121 @@
             color: #e8edf4;
         }
 
+
+        /* Local PDF bill upload */
+        .upload-panel {
+            margin: 0 0 2rem;
+            padding: 1.75rem 2rem;
+            border-radius: 24px;
+            border: 1px solid rgba(99, 102, 241, 0.32);
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.97), rgba(24, 32, 58, 0.96));
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .upload-panel.dragover {
+            border-color: rgba(129, 140, 248, 0.95);
+            background: linear-gradient(135deg, rgba(49, 46, 129, 0.65), rgba(30, 41, 59, 0.98));
+        }
+
+        .upload-heading {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .upload-heading .icon { flex: 0 0 48px; }
+
+        .upload-title {
+            color: #e8edf4;
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .upload-description, .upload-note {
+            color: #aab7ca;
+            line-height: 1.6;
+        }
+
+        .upload-description { margin-bottom: 1.2rem; }
+
+        .upload-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .file-input-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .upload-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            padding: 0.95rem 1.25rem;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.24);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .upload-button:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(99, 102, 241, 0.35); }
+        .file-input-hidden:focus + .upload-button { outline: 3px solid rgba(165, 180, 252, 0.8); outline-offset: 3px; }
+        .upload-file-name { color: #94a3b8; font-size: 0.9rem; overflow-wrap: anywhere; }
+        .upload-note { margin-top: 1rem; font-size: 0.88rem; }
+
+        .upload-status {
+            display: block;
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            color: #cbd5e1;
+            background: rgba(15, 23, 42, 0.45);
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .upload-status:empty { display: none; }
+        .upload-status.success { border-color: rgba(52, 211, 153, 0.35); color: #a7f3d0; background: rgba(6, 78, 59, 0.22); }
+        .upload-status.warning { border-color: rgba(251, 191, 36, 0.4); color: #fde68a; background: rgba(120, 53, 15, 0.2); }
+        .upload-status.error { border-color: rgba(248, 113, 113, 0.4); color: #fecaca; background: rgba(127, 29, 29, 0.2); }
+
+        .extracted-summary {
+            margin-top: 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .extracted-summary[hidden] { display: none; }
+        .extracted-item { padding: 0.85rem 1rem; border-radius: 12px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.12); }
+        .extracted-label { display: block; margin-bottom: 0.35rem; color: #94a3b8; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        .extracted-value { color: #e8edf4; font-family: 'JetBrains Mono', monospace; font-weight: 700; overflow-wrap: anywhere; }
+
+        @media (max-width: 768px) {
+            .upload-panel { padding: 1.25rem; border-radius: 20px; }
+            .upload-heading { align-items: flex-start; }
+            .upload-title { font-size: 1.15rem; }
+            .upload-button { width: 100%; }
+            .upload-controls { align-items: stretch; }
+        }
+
         .input-group {
             margin-bottom: 1.75rem;
         }
@@ -499,6 +614,37 @@
             <p class="subtitle">Smart UPPCL bill splitting made easy</p>
         </header>
 
+
+        <!-- PDF upload: bills are parsed locally in this browser; they are not sent to a server. -->
+        <section class="upload-panel" aria-labelledby="upload-title">
+            <div class="upload-heading">
+                <div class="icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="upload-title" id="upload-title">Upload your electricity bill</h2>
+                    <p class="upload-description">Drop in or choose a digital UPPCL bill PDF. We extract its text—no AI or OCR—and fill in the bill figures.</p>
+                </div>
+            </div>
+            <div class="upload-controls">
+                <input class="file-input-hidden" type="file" id="billPdfUpload" accept="application/pdf,.pdf" aria-label="Choose electricity bill PDF">
+                <label for="billPdfUpload" class="upload-button">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    Select bill PDF
+                </label>
+                <span class="upload-file-name" id="selectedFileName">PDF only · up to 15 MB</span>
+            </div>
+            <p class="upload-note">Privacy: the PDF is read inside your browser and is not uploaded or saved by this calculator. This version supports selectable-text UPPCL bills, not scanned images or other boards yet. Check the detected values before calculating. Each person's separate meter readings still need to be entered below.</p>
+            <div id="uploadStatus" class="upload-status" role="status" aria-live="polite"></div>
+            <div id="extractedSummary" class="extracted-summary" hidden aria-label="Extracted bill details"></div>
+        </section>
+
         <div class="grid">
             <!-- Bill Details Card -->
             <div class="card">
@@ -517,6 +663,7 @@
                     <label class="input-label">Bill Month</label>
                     <div class="input-wrapper" style="display: flex; gap: 0.75rem;">
                         <select id="billMonth" class="input-field" style="padding-left: 1rem;">
+                            <option value="">Select month</option>
                             <option value="January">January</option>
                             <option value="February">February</option>
                             <option value="March">March</option>
@@ -535,25 +682,25 @@
                 </div>
 
                 <div class="input-group">
-                    <label class="input-label">Gross Energy Charges</label>
+                    <label class="input-label">Energy Charges</label>
                     <div class="input-wrapper">
                         <span class="currency-symbol">₹</span>
-                        <input type="number" id="grossEnergy" class="input-field" placeholder="3184.50" value="0" step="0.01">
+                        <input type="number" id="billEnergyCharges" class="input-field" placeholder="As shown on bill" value="" step="0.01">
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label class="input-label">Subsidy Amount</label>
+                    <label class="input-label">Subsidy</label>
                     <div class="input-wrapper">
                         <span class="currency-symbol">₹</span>
-                        <input type="number" id="subsidy" class="input-field" placeholder="395.21" value="0" step="0.01">
+                        <input type="number" id="subsidy" class="input-field" placeholder="Leave blank if not shown" value="" step="0.01">
                     </div>
                 </div>
 
                 <div class="input-group">
                     <label class="input-label">Total Billed Units</label>
                     <div class="input-wrapper">
-                        <input type="number" id="totalUnits" class="input-field" placeholder="464.89" value="0" step="0.01" style="padding-left: 1rem;">
+                        <input type="number" id="totalUnits" class="input-field" placeholder="As shown on bill" value="" step="0.01" style="padding-left: 1rem;">
                     </div>
                 </div>
 
@@ -561,7 +708,7 @@
                     <label class="input-label">Demand Charges</label>
                     <div class="input-wrapper">
                         <span class="currency-symbol">₹</span>
-                        <input type="number" id="demandCharges" class="input-field" placeholder="675.40" value="0" step="0.01">
+                        <input type="number" id="demandCharges" class="input-field" placeholder="As shown on bill" value="" step="0.01">
                     </div>
                 </div>
 
@@ -569,7 +716,7 @@
                     <label class="input-label">Electricity Duty (if any or provided on bill)</label>
                     <div class="input-wrapper">
                         <span class="currency-symbol">₹</span>
-                        <input type="number" id="electricityDuty" class="input-field" placeholder="190.56" value="0" step="0.01">
+                        <input type="number" id="electricityDuty" class="input-field" placeholder="As shown on bill" value="" step="0.01">
                     </div>
                 </div>
 
@@ -577,7 +724,7 @@
                     <label class="input-label">Miscellaneous Charges (if any or provided on bill)</label>
                     <div class="input-wrapper">
                         <span class="currency-symbol">₹</span>
-                        <input type="number" id="miscCharges" class="input-field" placeholder="346.47" value="0" step="0.01">
+                        <input type="number" id="miscCharges" class="input-field" placeholder="As shown on bill" value="" step="0.01">
                     </div>
                 </div>
 
@@ -585,7 +732,7 @@
                     <label class="input-label">Total Bill Amount</label>
                     <div class="input-wrapper">
                         <span class="currency-symbol">₹</span>
-                        <input type="number" id="totalBill" class="input-field" placeholder="4002" value="0" step="0.01">
+                        <input type="number" id="totalBill" class="input-field" placeholder="As shown on bill" value="" step="0.01">
                     </div>
                 </div>
             </div>
@@ -602,14 +749,14 @@
                 </div>
 
                 <div class="input-group">
-                    <label class="input-label">Current Meter Reading</label>
+                    <label class="input-label">Current Reading (your separate meter)</label>
                     <div class="input-wrapper">
                         <input type="number" id="currentReading" class="input-field" placeholder="460" value="0" style="padding-left: 1rem;">
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label class="input-label">Previous Meter Reading</label>
+                    <label class="input-label">Previous Reading (your separate meter)</label>
                     <div class="input-wrapper">
                         <input type="number" id="previousReading" class="input-field" placeholder="437" value="0" style="padding-left: 1rem;">
                     </div>
@@ -671,7 +818,7 @@
                     </div>
 
                     <div class="breakdown-row">
-                        <span class="breakdown-label">Net Energy Charges</span>
+                        <span class="breakdown-label">Energy Charges Used for Unit Rate</span>
                         <span class="breakdown-value" id="netEnergy">₹0.00</span>
                     </div>
                 </div>
@@ -711,8 +858,262 @@
         </div>
     </div>
 
+    <script type="module">
+        import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/build/pdf.min.mjs';
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/build/pdf.worker.min.mjs';
+        window.pdfjsLib = pdfjsLib;
+    </script>
     <script>
         let calculationData = {};
+
+        const PDFJS_VERSION = '6.4.299';
+        const MAX_PDF_BYTES = 15 * 1024 * 1024;
+
+        function setUploadStatus(message, kind = '') {
+            const status = document.getElementById('uploadStatus');
+            status.textContent = message;
+            status.className = `upload-status${kind ? ` ${kind}` : ''}`;
+        }
+
+        function parseNumbers(text) {
+            return [...String(text).matchAll(/[−-]?\d[\d,]*(?:\.\d+)?/g)]
+                .map(match => Number(match[0].replace(/,/g, '').replace('−', '-')))
+                .filter(number => Number.isFinite(number));
+        }
+
+        // PDF text is grouped by visual row, then kept in left-to-right order.
+        // The left-side text is useful for UPPCL's two-column summary table.
+        function makePdfLines(items, pageWidth) {
+            const positioned = items
+                .filter(item => item && typeof item.str === 'string' && item.str.trim() && item.transform)
+                .map(item => ({
+                    text: item.str.trim(),
+                    x: item.transform[4],
+                    y: item.transform[5]
+                }))
+                .sort((a, b) => (b.y - a.y) || (a.x - b.x));
+
+            const rows = [];
+            const rowTolerance = 9.0;
+            for (const item of positioned) {
+                let row = rows[rows.length - 1];
+                if (!row || Math.abs(row.anchorY - item.y) > rowTolerance) {
+                    row = { anchorY: item.y, items: [] };
+                    rows.push(row);
+                }
+                row.items.push(item);
+            }
+
+            const leftLimit = pageWidth * 0.67;
+            return rows.map(row => {
+                row.items.sort((a, b) => a.x - b.x);
+                return {
+                    full: row.items.map(item => item.text).join(' ').replace(/\s+/g, ' ').trim(),
+                    left: row.items.filter(item => item.x < leftLimit).map(item => item.text).join(' ').replace(/\s+/g, ' ').trim(),
+                    y: row.anchorY
+                };
+            }).filter(row => row.full);
+        }
+
+        function parseBillDate(lines) {
+            const row = lines.find(item => /\bBill Date\b/i.test(item.left || item.full));
+            if (!row) return null;
+            const match = (row.left || row.full).match(/\bBill Date\b.*?(\d{1,2})[-/ ]([A-Z]{3}|\d{1,2})[-/ ](\d{4})/i);
+            if (!match) return null;
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            const monthToken = match[2].toUpperCase();
+            const monthIndex = /^\d+$/.test(monthToken)
+                ? Number(monthToken) - 1
+                : ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'].indexOf(monthToken);
+            if (monthIndex < 0 || monthIndex > 11) return null;
+            return { month: monthNames[monthIndex], year: Number(match[3]), raw: match[0].match(/\d{1,2}[-/ ](?:[A-Z]{3}|\d{1,2})[-/ ]\d{4}/i)?.[0] || '' };
+        }
+
+        function valueAfterLabel(lines, labelRegex, options = {}) {
+            const source = options.full ? 'full' : 'left';
+            for (const line of lines) {
+                if (options.pageNumber && line.pageNumber !== options.pageNumber) continue;
+                const text = line[source] || '';
+                const match = labelRegex.exec(text);
+                if (!match) continue;
+                const numbers = parseNumbers(text.slice(match.index + match[0].length));
+                if (numbers.length) return numbers[0];
+
+                // Net Billed Unit is sometimes printed one line above its English label.
+                // Allow that layout-specific fallback only when explicitly requested.
+                if (options.nearby) {
+                    const nearby = lines
+                        .filter(candidate => candidate !== line && candidate.pageNumber === line.pageNumber && Math.abs(candidate.y - line.y) <= 16)
+                        .sort((a, b) => Math.abs(a.y - line.y) - Math.abs(b.y - line.y));
+                    for (const candidate of nearby) {
+                        const candidateNumbers = parseNumbers(candidate[source] || '');
+                        if (candidateNumbers.length) return candidateNumbers[0];
+                    }
+                }
+            }
+            return null;
+        }
+
+        function extractUppclBill(lines) {
+            const allText = lines.map(line => line.full).join('\n');
+            if (!/Net\s+Billed\s+Unit/i.test(allText) || !/Bill\s+Date/i.test(allText) || !/Energy\s+Charges/i.test(allText)) {
+                throw new Error('This PDF does not look like a supported digital UPPCL electricity bill. Try the original bill PDF, not a photo or scan.');
+            }
+
+            const billDate = parseBillDate(lines);
+            const totalUnits = valueAfterLabel(lines, /Net\s+Billed\s+Unit/i, { nearby: true, pageNumber: 1 });
+            const demandCharges = valueAfterLabel(lines, /Demand\s+Charges/i, { pageNumber: 1 });
+            const electricityDuty = valueAfterLabel(lines, /Electricity\s+Duty/i, { pageNumber: 1 });
+            const miscCharges = valueAfterLabel(lines, /Misc\.\s*Charges/i, { pageNumber: 1 });
+            const totalBill = valueAfterLabel(lines, /Payable\s+Amount/i, { full: true, pageNumber: 1 });
+
+            // Use only amounts printed in the Energy Charges summary row.
+            // Never infer a Subsidy amount from other sections of the bill.
+            const summaryLine = lines.find(line => line.pageNumber === 1 && /Energy\s+Charges/i.test(line.left || '') && !/Slab\s*\d/i.test(line.full));
+            let energyCharges = null;
+            let subsidy = null;
+            if (summaryLine) {
+                const energyLabel = /Energy\s+Charges/i.exec(summaryLine.left || '');
+                const amounts = energyLabel
+                    ? parseNumbers((summaryLine.left || '').slice(energyLabel.index + energyLabel[0].length))
+                    : [];
+
+                // Three summary values: amount before subsidy, Subsidy, amount payable.
+                if (amounts.length >= 3 && Math.abs((amounts[0] - amounts[1]) - amounts[2]) <= 0.10) {
+                    energyCharges = amounts[2];
+                    // An explicitly zero subsidy is treated as no subsidy and stays blank.
+                    subsidy = amounts[1] > 0 ? amounts[1] : null;
+                } else if (amounts.length === 1) {
+                    // Newer summary: the energy amount is already the net amount.
+                    energyCharges = amounts[0];
+                }
+            }
+
+            const values = {
+                billDate,
+                totalUnits,
+                energyCharges,
+                subsidy,
+                demandCharges,
+                electricityDuty,
+                miscCharges,
+                totalBill
+            };
+            const missing = Object.entries({
+                'bill date': billDate,
+                'energy charges': energyCharges,
+                'net billed units': totalUnits,
+                'demand charges': demandCharges,
+                'electricity duty': electricityDuty,
+                'miscellaneous charges': miscCharges,
+                'payable amount': totalBill
+            })
+                .filter(([, value]) => value === null || value === undefined || (typeof value === 'number' && !Number.isFinite(value)))
+                .map(([label]) => label);
+
+            if (totalUnits !== null && totalUnits <= 0) missing.push('valid net billed units');
+            return { values, missing: [...new Set(missing)], billDate };
+        }
+
+        async function readPdfLines(file) {
+            if (!window.pdfjsLib) throw new Error('The PDF reader library could not load. Check your internet connection and reload the page.');
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build/pdf.worker.min.mjs`;
+            const buffer = await file.arrayBuffer();
+            const pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(buffer) }).promise;
+            if (pdf.numPages > 10) throw new Error('This PDF has more than 10 pages. Please upload the original electricity bill PDF only.');
+            const lines = [];
+            for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+                const page = await pdf.getPage(pageNumber);
+                const [content, viewport] = await Promise.all([page.getTextContent(), Promise.resolve(page.getViewport({ scale: 1 }))]);
+                lines.push(...makePdfLines(content.items, viewport.width).map(line => ({ ...line, pageNumber })));
+            }
+            if (!lines.length) throw new Error('No selectable text was found in this PDF. Upload the original digital bill PDF; scanned images are not supported by this no-OCR version.');
+            return lines;
+        }
+
+        function setField(id, value) {
+            const input = document.getElementById(id);
+            if (value === null || value === undefined || !Number.isFinite(Number(value))) {
+                input.value = '';
+                return;
+            }
+            input.value = Number(value).toFixed(2);
+        }
+
+        function showExtractedSummary(values) {
+            const container = document.getElementById('extractedSummary');
+            const details = [
+                ['Billed units', values.totalUnits === null ? 'Not found' : `${Number(values.totalUnits).toFixed(2)} kWh`],
+                ['Energy charges', values.energyCharges === null ? 'Not found' : `₹${Number(values.energyCharges).toFixed(2)}`],
+                ...(values.subsidy !== null ? [['Subsidy', `₹${Number(values.subsidy).toFixed(2)}`]] : []),
+                ['Demand charges', values.demandCharges === null ? 'Not found' : `₹${Number(values.demandCharges).toFixed(2)}`],
+                ['Electricity duty', values.electricityDuty === null ? 'Not found' : `₹${Number(values.electricityDuty).toFixed(2)}`],
+                ['Miscellaneous charges', values.miscCharges === null ? 'Not found' : `₹${Number(values.miscCharges).toFixed(2)}`],
+                ['Total bill amount', values.totalBill === null ? 'Not found' : `₹${Number(values.totalBill).toFixed(2)}`]
+            ];
+            container.innerHTML = details.map(([label, value]) => `<div class="extracted-item"><span class="extracted-label">${label}</span><span class="extracted-value">${value}</span></div>`).join('');
+            container.hidden = false;
+        }
+
+        async function handleBillPdfUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            const fileName = document.getElementById('selectedFileName');
+            const summary = document.getElementById('extractedSummary');
+            summary.hidden = true;
+            summary.innerHTML = '';
+            if (!file) return;
+            fileName.textContent = file.name;
+
+            if (!(file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf'))) {
+                setUploadStatus('Please choose a PDF file.', 'error');
+                event.target.value = '';
+                return;
+            }
+            if (file.size > MAX_PDF_BYTES) {
+                setUploadStatus('This file is larger than 15 MB. Please choose the original electricity bill PDF.', 'error');
+                event.target.value = '';
+                return;
+            }
+
+            // Clear values from the previous upload so an unreadable field cannot
+            // accidentally carry over from an earlier month's bill.
+            ['billEnergyCharges', 'subsidy', 'totalUnits', 'demandCharges', 'electricityDuty', 'miscCharges', 'totalBill']
+                .forEach(id => setField(id, null));
+            document.getElementById('billMonth').value = '';
+            document.getElementById('billYear').value = '';
+
+            setUploadStatus('Reading the bill in your browser…', '');
+            try {
+                const lines = await readPdfLines(file);
+                const result = extractUppclBill(lines);
+                const values = result.values;
+
+                if (values.billDate) {
+                    document.getElementById('billMonth').value = values.billDate.month;
+                    document.getElementById('billYear').value = values.billDate.year;
+                } else {
+                    document.getElementById('billMonth').value = '';
+                    document.getElementById('billYear').value = '';
+                }
+                setField('billEnergyCharges', values.energyCharges);
+                setField('subsidy', values.subsidy);
+                setField('totalUnits', values.totalUnits);
+                setField('demandCharges', values.demandCharges);
+                setField('electricityDuty', values.electricityDuty);
+                setField('miscCharges', values.miscCharges);
+                setField('totalBill', values.totalBill);
+                showExtractedSummary(values);
+
+                if (result.missing.length) {
+                    setUploadStatus(`Partly read the bill. Please check the fields below. These details were not found and have been left blank: ${result.missing.join(', ')}.`, 'warning');
+                } else {
+                    setUploadStatus('Bill read successfully. Figures shown on the bill have been filled in. Any charge not shown was left blank. Please verify the numbers before calculating. The PDF stayed on your device.', 'success');
+                }
+            } catch (error) {
+                console.error('Bill PDF extraction failed:', error);
+                setUploadStatus(error && error.message ? error.message : 'Could not read this PDF. Please enter the bill figures manually.', 'error');
+            }
+        }
 
         // Default the Bill Month/Year selectors to the current month
         window.addEventListener('DOMContentLoaded', () => {
@@ -721,22 +1122,54 @@
                                  'July', 'August', 'September', 'October', 'November', 'December'];
             document.getElementById('billMonth').value = monthNames[now.getMonth()];
             document.getElementById('billYear').value = now.getFullYear();
+            const pdfInput = document.getElementById('billPdfUpload');
+            const uploadPanel = document.querySelector('.upload-panel');
+            pdfInput.addEventListener('change', handleBillPdfUpload);
+            ['dragenter', 'dragover'].forEach(eventName => uploadPanel.addEventListener(eventName, event => {
+                event.preventDefault();
+                event.stopPropagation();
+                uploadPanel.classList.add('dragover');
+            }));
+            ['dragleave', 'drop'].forEach(eventName => uploadPanel.addEventListener(eventName, event => {
+                event.preventDefault();
+                event.stopPropagation();
+                uploadPanel.classList.remove('dragover');
+            }));
+            uploadPanel.addEventListener('drop', event => {
+                const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+                if (!file) return;
+                const transfer = new DataTransfer();
+                transfer.items.add(file);
+                pdfInput.files = transfer.files;
+                pdfInput.dispatchEvent(new Event('change', { bubbles: true }));
+            });
         });
 
         function calculateBill() {
             // Get values
-            const grossEnergy = parseFloat(document.getElementById('grossEnergy').value) || 0;
-            const subsidy = parseFloat(document.getElementById('subsidy').value) || 0;
+            const energyInput = document.getElementById('billEnergyCharges').value.trim();
+            const billEnergyCharges = energyInput === '' ? 0 : (parseFloat(energyInput) || 0);
+            const subsidyInput = document.getElementById('subsidy').value.trim();
+            const subsidy = subsidyInput === '' ? null : (parseFloat(subsidyInput) || 0);
             const totalUnits = parseFloat(document.getElementById('totalUnits').value) || 0;
-            const demandCharges = parseFloat(document.getElementById('demandCharges').value) || 0;
-            const electricityDuty = parseFloat(document.getElementById('electricityDuty').value) || 0;
-            const miscCharges = parseFloat(document.getElementById('miscCharges').value) || 0;
-            const totalBill = parseFloat(document.getElementById('totalBill').value) || 0;
+            const readOptionalAmount = id => {
+                const raw = document.getElementById(id).value.trim();
+                return raw === '' ? null : (parseFloat(raw) || 0);
+            };
+            const demandCharges = readOptionalAmount('demandCharges');
+            const electricityDuty = readOptionalAmount('electricityDuty');
+            const miscCharges = readOptionalAmount('miscCharges');
+            const totalBill = readOptionalAmount('totalBill');
             const currentReading = parseFloat(document.getElementById('currentReading').value) || 0;
             const previousReading = parseFloat(document.getElementById('previousReading').value) || 0;
             const numPeople = parseFloat(document.getElementById('numPeople').value) || 5;
 
             // Validate inputs
+            if (energyInput === '') {
+                alert('Please enter Energy Charges as shown on the bill');
+                return;
+            }
+
             if (totalUnits === 0) {
                 alert('Please enter total billed units');
                 return;
@@ -753,9 +1186,11 @@
             }
 
             // Calculate
-            const netEnergy = grossEnergy - subsidy;
+            // Energy Charges is taken as-is from the bill summary, where it is the net amount.
+            // Subsidy is displayed only when the bill explicitly lists one; it is not subtracted again.
+            const netEnergy = billEnergyCharges;
             const ratePerUnit = netEnergy / totalUnits;
-            const fixedTotal = demandCharges + electricityDuty + miscCharges;
+            const fixedTotal = (demandCharges ?? 0) + (electricityDuty ?? 0) + (miscCharges ?? 0);
             const fixedPerPerson = fixedTotal / numPeople;
             const userUnits = currentReading - previousReading;
             const userEnergyCharges = userUnits * ratePerUnit;
@@ -765,7 +1200,7 @@
             calculationData = {
                 totalBill,
                 totalUnits,
-                grossEnergy,
+                billEnergyCharges,
                 subsidy,
                 netEnergy,
                 ratePerUnit,
@@ -807,24 +1242,34 @@
 
             // Update PDF header
             document.getElementById('pdf-title').textContent = `Electricity Bill - ${monthYear}`;
-            document.getElementById('pdf-subtitle').textContent = `Bill Info: Total ₹${data.totalBill} | ${data.totalUnits} units`;
+            document.getElementById('pdf-subtitle').textContent = `Bill Info: ${data.totalBill === null ? 'Total amount not entered' : `Total ₹${data.totalBill.toFixed(2)}`} | ${data.totalUnits} units`;
 
-            // Populate table
+            // Populate table. Optional bill fields stay blank unless the bill or user supplied them.
             const tableBody = document.getElementById('pdf-table-body');
+            const subsidyRow = data.subsidy !== null
+                ? `<tr><td><strong>Subsidy</strong></td><td>Amount shown on the bill</td><td class="amount-col">₹${data.subsidy.toFixed(2)}</td></tr>`
+                : '';
+            const fixedChargeParts = [
+                ['Demand Charges', data.demandCharges],
+                ['Electricity Duty', data.electricityDuty],
+                ['Miscellaneous Charges', data.miscCharges]
+            ].filter(([, amount]) => amount !== null);
+            const fixedExplanation = fixedChargeParts.length
+                ? `${fixedChargeParts.map(([label, amount]) => `₹${amount.toFixed(2)} (${label})`).join(' + ')} = ₹${data.fixedTotal.toFixed(2)} ÷ ${data.numPeople}`
+                : `No fixed charge amounts were entered; treated as ₹0.00 ÷ ${data.numPeople}`;
+
             tableBody.innerHTML = `
                 <tr>
                     <td><strong>Rate per Unit</strong></td>
                     <td>
-                        ${data.grossEnergy.toFixed(2)} (Gross Energy Charges) - ${data.subsidy.toFixed(2)} (Subsidy) = ${data.netEnergy.toFixed(2)}<br>
-                        (Net Energy Charges) ÷ ${data.totalUnits} (Total Billed Units)
+                        ₹${data.billEnergyCharges.toFixed(2)} (Energy Charges shown on bill) ÷ ${data.totalUnits} (Total Billed Units)
                     </td>
                     <td class="amount-col">₹${data.ratePerUnit.toFixed(2)}/unit</td>
                 </tr>
+                ${subsidyRow}
                 <tr>
                     <td><strong>Fixed Charges/${data.numPeople}</strong></td>
-                    <td>
-                        ${data.demandCharges.toFixed(2)} (Demand Charges) + ${data.electricityDuty.toFixed(2)} (Electricity Duty) + ${data.miscCharges.toFixed(2)} (Misc. Charges) = ${data.fixedTotal.toFixed(2)} ÷ ${data.numPeople}
-                    </td>
+                    <td>${fixedExplanation}</td>
                     <td class="amount-col">₹${data.fixedPerPerson.toFixed(2)}</td>
                 </tr>
                 <tr>
